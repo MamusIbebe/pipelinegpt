@@ -1,3 +1,4 @@
+<img width="1200" height="750" alt="PipelineGPT-Network" src="https://github.com/user-attachments/assets/73de75ab-27eb-4700-9a93-ff8895561587" />
 # PipelineGPT: Bedrock RAG assistant for CI/CD failures
 
 An AI assistant that explains CI/CD pipeline failures and suggests fixes, grounded in internal runbooks, with every deploy gated by an automated quality eval.
