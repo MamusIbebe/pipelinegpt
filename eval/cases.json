@@ -1,0 +1,5 @@
+[
+  {"question": "npm ci fails with ENOENT package.json", "must_contain": "npm ci", "source": "npm-enoent.md"},
+  {"question": "terraform apply failed with AccessDenied", "must_contain": "IAM", "source": "terraform-accessdenied.md"},
+  {"question": "docker push says authorization token expired", "must_contain": "get-login-password", "source": "docker-push-denied.md"}
+]
