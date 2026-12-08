@@ -1,0 +1,40 @@
+name: Deploy PipelineGPT
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python syntax
+        run: python -m py_compile app/*.py eval/*.py
+
+      - name: Log in to AWS (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::214797541322:role/pipelinegpt-github-deploy
+          aws-region: us-east-1
+
+      - name: Package and deploy Lambda
+        run: |
+          cd app && zip ../function.zip rag.py handler.py && cd ..
+          aws lambda update-function-code --function-name pipelinegpt --zip-file fileb://function.zip
+          aws lambda wait function-updated --function-name pipelinegpt
+
+      - name: Run AI eval (quality gate)
+        run: |
+          pip install boto3
+          python eval/run_eval.py
