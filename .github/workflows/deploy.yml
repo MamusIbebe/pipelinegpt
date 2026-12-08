@@ -22,6 +22,10 @@ jobs:
       - name: Check Python syntax
         run: python -m py_compile app/*.py eval/*.py
 
+      - name: Show OIDC claims (debug)
+        run: |
+          python3 -c "import os,json,base64,urllib.request as u;r=u.Request(os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&audience=sts.amazonaws.com',headers={'Authorization':'bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']});t=json.load(u.urlopen(r))['value'].split('.')[1];t+='='*(-len(t)%4);c=json.loads(base64.urlsafe_b64decode(t));print('sub =',c['sub']);print('aud =',c['aud'])"
+
       - name: Log in to AWS (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
         with:
