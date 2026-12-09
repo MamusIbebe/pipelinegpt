@@ -38,3 +38,71 @@ aws lambda invoke --function-name pipelinegpt --cli-binary-format raw-in-base64-
 ## Lessons learned
 - LLM output varies between runs, so eval checks test meaning (key terms and the cited source) rather than exact wording.
 - Knowledge Bases can't be created by the root user, so all work uses a dedicated IAM identity.
+
+  # PipelineGPT
+
+An automated Python framework for building, orchestrating, and evaluating LLM-driven data and CI/CD pipelines.
+
+## Overview
+PipelineGPT automates repetitive engineering and data-processing workflows by combining structured Python orchestration with Large Language Model (LLM) inference. It is designed for reproducibility, observability, and reliable execution in containerized environments.
+
+## Key Features
+- **Modular Pipeline Orchestration:** Chains preprocessing, LLM inference, validation, and post-processing steps in clean Python.
+- **Structured Output & Validation:** Enforces deterministic schemas and retry handling for reliable downstream automation.
+- **Container-Ready Execution:** Packaged with Docker for consistent local testing and Kubernetes deployment.
+- **Telemetry & Logging:** Tracks execution latency, token usage, and failure modes across pipeline runs.
+
+## Architecture
+```text
+[Input Data / Trigger] 
+        │
+        ▼
+[Python Preprocessor & Context Builder]
+        │
+        ▼
+[LLM Inference & Prompt Router] ──► [Retry / Schema Validator]
+        │
+        ▼
+[Structured Output / Downstream Action]
+```
+
+## Quickstart
+
+### Prerequisites
+- Python 3.10+
+- Docker (optional, for containerized runs)
+
+### Installation
+```bash
+git clone https://github.com
+cd pipelinegpt
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### Usage
+```bash
+# Set your API key or model endpoint
+export LLM_API_KEY="your-api-key"
+
+# Run the pipeline
+python main.py --config config.yaml
+```
+
+## Project Structure
+```text
+pipelinegpt/
+├── src/                # Core pipeline modules, prompt builders, and validators
+├── configs/            # Pipeline and model configuration files
+├── tests/              # Unit and integration tests
+├── Dockerfile          # Container definition
+├── requirements.txt    # Python dependencies
+└── README.md
+```
+
+## Roadmap & Evaluation
+- [ ] Add automated latency and throughput benchmarking across open-source models
+- [ ] Integrate Prometheus metrics exporter for pipeline observability
+- [ ] Add deterministic evaluation harness for output accuracy
+
